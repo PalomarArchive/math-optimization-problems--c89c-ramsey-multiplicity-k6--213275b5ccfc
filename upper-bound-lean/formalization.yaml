@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound C_89c <= 0.7406877629353 * 2^(-14) for the Ramsey Multiplicity of K_6"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization proving the exact
+    rational upper bound C_89c <= 164822746211390042296618987193 /
+    3645876183002948623203822745944064 = 0.7406877629352644... * 2^(-14)
+    <= 0.7406877629353 * 2^(-14) for the Ramsey multiplicity constant of K_6,
+    strictly improving [Par2026] (291642684592835492281149 /
+    6451130939727446197512699904) and [Jac2026]. The witness is a
+    vertex-transitive 2,048-block non-Cayley balanced sign-split step graphon
+    over F_2^3 x F_2^4 x F_2^3 x F_2 taking edge values in {0, 183/422, 1}
+    (p = 605/844, delta = 239/844), formally verified using standard Lean axioms
+    [propext, Classical.choice, Quot.sound] without native_decide.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05D10"
+
+sources:
+  - title: "2048-Block Non-Cayley Balanced Sign-Split Refinement of VO^-(10,2) for the Ramsey Multiplicity of K_6"
+    authors:
+      - "Aditya Veer Parmar"
+    id: "https://github.com/avp1598/c89c-ramsey-k6"
+    type: "other"
+    location: "https://github.com/avp1598/c89c-ramsey-k6/tree/cd0b303"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Upstream Apache-2.0 formalization ([Par2026]) establishing
+      C_89c <= 291642684592835492281149 / 6451130939727446197512699904 using
+      edge weight x = 49/113. This derivative refines the edge parameter to
+      x = 183/422 (p = 605/844, delta = 239/844), recomputes all base and
+      perturbation certificates on Lean 4.36.0 without maxRecDepth/maxHeartbeats
+      overrides, and proves the strictly improved upper bound.
+  - title: "Optimization Problems: Constant 89c (Ramsey multiplicity constant of K_6)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/89c.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/89c.md"
+    relationship: "background"
+    note: "Public problem table defining C_89c and tracking upper and lower bounds."
+  - title: "Certified VO^-(10,2) + 32-cut step graphon and Lean 4 formalization for the Ramsey multiplicity of K_6"
+    authors:
+      - "Jacob"
+    id: "https://github.com/Jac0xb/c89c-ramsey-k6-lean/tree/7fbd2cd272f753e1a41c5f5f7a98fe24b89738ce"
+    type: "other"
+    location: "https://github.com/Jac0xb/c89c-ramsey-k6-lean/tree/7fbd2cd272f753e1a41c5f5f7a98fe24b89738ce"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior 1024-block Cayley step graphon bound 0.7406983191 * 2^(-14) ([Jac2026])."
+  - title: "A disproof of a conjecture of Erdos in Ramsey theory"
+    authors:
+      - "Andrew Thomason"
+    id: "doi:10.1112/jlms/s2-39.2.246"
+    type: "paper"
+    location: "Journal of the London Mathematical Society (2) 39 (1989), 246-255"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Disproves Erdos's conjecture C_89c = 2^(-14) ([Tho1989])."
+
+related_formalizations:
+  - id: "https://github.com/avp1598/c89c-ramsey-k6/tree/cd0b303"
+    relationship: "builds-on"
+    note: "Apache-2.0 derivative refining edge parameter x = 49/113 to x = 183/422 (strict improvement)."
+
+status:
+  scope: >-
+    Unconditionally proves QuenchCerts.c89c_le_exact,
+    QuenchCerts.c89c_le_07406877629353_mul_2pow_neg14, and
+    QuenchCerts.c89c_strictly_improves_par2026 from finite 2-colorings of K_n
+    on Mathlib v4.36.0 using only standard axioms [propext, Classical.choice,
+    Quot.sound] with zero sorry in the proof development (excluding the
+    Comparator placeholders in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "QuenchCerts.c89c_le_exact"
+      file: "QuenchCerts/Constant_89c.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QuenchCerts.c89c_le_07406877629353_mul_2pow_neg14"
+      file: "QuenchCerts/Constant_89c.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QuenchCerts.c89c_strictly_improves_par2026"
+      file: "QuenchCerts/Constant_89c.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistants developed and revised the formal statements and proofs
+        under the author's direction and used compiler diagnostics to repair
+        mismatches.
+
+fidelity:
+  divergences: >-
+    ramseyMultiplicityK6 is defined directly in Challenge.lean as Filter.limsup
+    of (minMonoK6 n : R) / (Nat.choose n 6 : R) over all finite 2-colorings of
+    K_n (matching the classical limit definition in constants/89c.md, since the
+    minimum K_6 density sequence is non-decreasing by averaging). Limitation:
+    the proved upper bound does not determine the exact value of C_89c.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked by Lean 4.36.0 and independent kernels as part of
+    producing the work. No independent human or third-party referee report
+    accompanies this formalization.
+
+alignment:
+  namespace: "QuenchCerts"
+  statements:
+    - source: "Exact rational upper bound C_89c <= 164822746211390042296618987193 / 3645876183002948623203822745944064"
+      lean: "QuenchCerts.c89c_le_exact"
+      module: "QuenchCerts.Constant_89c"
+      status: "proved"
+    - source: "Decimal upper bound C_89c <= 0.7406877629353 * 2^(-14)"
+      lean: "QuenchCerts.c89c_le_07406877629353_mul_2pow_neg14"
+      module: "QuenchCerts.Constant_89c"
+      status: "proved"
+    - source: "Strict improvement over [Par2026]"
+      lean: "QuenchCerts.c89c_strictly_improves_par2026"
+      module: "QuenchCerts.Constant_89c"
+      status: "proved"

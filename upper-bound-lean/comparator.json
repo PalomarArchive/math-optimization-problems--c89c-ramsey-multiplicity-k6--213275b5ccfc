@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuenchCerts.c89c_le_exact",
+    "QuenchCerts.c89c_le_07406877629353_mul_2pow_neg14",
+    "QuenchCerts.c89c_strictly_improves_par2026"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
